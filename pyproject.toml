@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-in-context-lora-utils-offline"
+description = "Offline-ready, memory-guarded repackaging of Comfyui-In-Context-Lora-Utils with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-in-context-lora-utils-offline"
+Upstream = "https://github.com/lrzjason/Comfyui-In-Context-Lora-Utils"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "Comfyui-In-Context-Lora-Utils (Offline)"
+Icon = ""

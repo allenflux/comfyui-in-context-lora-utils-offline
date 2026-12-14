@@ -1,4 +1,4 @@
-# Comfyui-In-Context-Lora-Utils · 接线图册
+# In-Context LoRA Utils · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -15,17 +15,7 @@
 
 工作流标识 `AddMaskForICLora`　·　菜单 `ICLoraUtils/AddMaskForICLora`
 
-```mermaid
-flowchart LR
-    N["Add Mask For IC Lora"]
-    A["first_image · IMAGE<br/>output_length · INT<br/>patch_color · COMBO<br/>patch_mode · COMBO"] -->|必填| N
-    B["first_mask · MASK<br/>second_image · IMAGE<br/>second_mask · MASK"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>MASK<br/>x_offset · INT<br/>y_offset · INT<br/>另有 4 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Add Mask For IC Lora · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,17 +43,7 @@ flowchart LR
 
 工作流标识 `AutoPatch`　·　菜单 `InContextUtils/AutoPatch`
 
-```mermaid
-flowchart LR
-    N["Auto Patch"]
-    A["image2 · IMAGE"] -->|必填| N
-    B["mask2 · MASK"] -->|可选| N
-    N -->|输出| Z["patch_mode · STRING<br/>patch_type · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Auto Patch · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -78,17 +58,7 @@ flowchart LR
 
 工作流标识 `ConcatContextWindow`　·　菜单 `InContextUtils/ConcatContextWindow`
 
-```mermaid
-flowchart LR
-    N["Concatenate Context Window"]
-    A["first_image · IMAGE<br/>output_length · INT<br/>patch_color · COMBO<br/>patch_mode · COMBO<br/>另有 1 项"] -->|必填| N
-    B["second_image · IMAGE<br/>second_mask · MASK"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>MASK<br/>target_width · INT<br/>target_height · INT<br/>另有 4 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Concatenate Context Window · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -114,17 +84,7 @@ flowchart LR
 
 工作流标识 `CreateContextWindow`　·　菜单 `InContextUtils/CreateContextWindow`
 
-```mermaid
-flowchart LR
-    N["Create Context Window"]
-    A["input_image · IMAGE<br/>input_mask · MASK<br/>patch_mode · COMBO<br/>patch_type · COMBO"] -->|必填| N
-    B["output_length · INT<br/>pixel_buffer · INT"] -->|可选| N
-    N -->|输出| Z["prepared_image · IMAGE<br/>prepared_mask · MASK<br/>patch_mode · STRING<br/>x_offset_of_ori · INT<br/>另有 4 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Create Context Window · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,47 +1,89 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="In-Context LoRA Utils · 拼接参考图与遮罩并还原编辑区域"></h1>
+# In-Context LoRA Utils
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/048-context-patch-mode.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-将参考图、待编辑图和遮罩排进同一张画布，供 In-Context LoRA 使用。保留裁剪范围和坐标偏移，方便生成后取回目标区域。
+## 简介
 
-## 使用示例
+将参考图、待编辑图和遮罩排进同一张画布，供 In-Context LoRA 使用。
 
-![准备原图与局部遮罩 → 选择画布拼接方向 → 生成参考画布与遮罩 → 按偏移取回编辑区域](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 用 `pixel_buffer` 指定遮罩周围保留的像素范围
+- 可选第二张图及其独立遮罩
+- 同时返回目标区域的偏移量、宽高和完整画布尺寸
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [Create Context Window](docs-cn/ports-01.md#node-4) · `patch_mode`  
+  `auto` · `patch_right` · `patch_bottom`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 4 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>拼接参考图并取回编辑区域</summary>
+
+把参考图和待编辑区域拼到同一张画布上，生成对应的遮罩。保留画布偏移量和目标宽高，生成后就能准确裁出需要的部分。
+
+相关节点　[Create Context Window](docs-cn/ports-01.md#node-4) · [Concatenate Context Window](docs-cn/ports-01.md#node-3)
+
+![拼接参考图并取回编辑区域](docs-cn/art/workflow.svg)
+
+![Create Context Window 接线图](docs-cn/art/node-004.svg)
+
+</details>
+
+<details>
+<summary>自动选择拼接模式</summary>
+
+仅为 `image2` 和 `mask2` 接入纯色图与全覆盖蒙版，预览自动选择的拼接模式。
+
+示例节点　[Auto Patch](docs-cn/ports-01.md#node-2)
+
+![自动选择拼接模式](docs-cn/art/node-002.svg)
+
+</details>
+
+<details>
+<summary>将参考手袋替换到原图中</summary>
+
+![将参考手袋替换到原图中](image/v3_object_replacement.png)
+
+</details>
+
+## ComfyUI 工作流
+
+[自动选择拼接模式 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/048-context-patch-mode.json)
+
+预览文本应包含 `patch_bottom`。
+
+[用上下文窗口修复局部区域 · JSON](image/context%20window%20inpaint.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**4** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-in-context-lora-utils-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Add Mask For IC Lora**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Concatenate Context Window`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Add Mask For IC Lora](docs-cn/ports-01.md#node-1) | `AddMaskForICLora` | 4 / 3 | `IMAGE` · `MASK` · `INT` |
-| [Auto Patch](docs-cn/ports-01.md#node-2) | `AutoPatch` | 1 / 1 | `STRING` |
-| [Concatenate Context Window](docs-cn/ports-01.md#node-3) | `ConcatContextWindow` | 5 / 2 | `IMAGE` · `MASK` · `INT` |
-| [Create Context Window](docs-cn/ports-01.md#node-4) | `CreateContextWindow` | 4 / 2 | `IMAGE` · `MASK` · `STRING` … |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
